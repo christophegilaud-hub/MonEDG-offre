@@ -263,7 +263,7 @@
     <div class="hero-inner">
       <span class="eyebrow"><span class="dot"></span>Programme École Pilote 2026/2027</span>
       <h1>Le carnet de bord de votre école de golf, <em>enfin numérique</em>.</h1>
-      <p class="lead">MonEDG remplace les feuilles de présence, les classeurs et les bulletins tapés à la main par un seul outil — présences, coachs, évaluations par niveau et bulletins automatiques, pensé avec des écoles de golf.</p>
+      <p class="lead">MonEDG remplace les feuilles de présence, les classeurs et les bulletins tapés à la main par un seul outil — présences, coachs, évaluations par niveau, compétitions et un espace parent dédié, pensé avec des écoles de golf.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#inscription">Devenir école pilote →</a>
         <a class="btn btn-outline-light" href="#fonctionnalites">Voir les fonctionnalités</a>
@@ -297,7 +297,7 @@
             <td class="hole-name">Évaluation</td>
             <td class="hole-name">Stages</td>
             <td class="hole-name">Bulletins</td>
-            <td class="hole-name">Roadmap</td>
+            <td class="hole-name">Compétitions</td>
           </tr>
           <tr>
             <td class="row-label">Par</td>
@@ -309,7 +309,7 @@
             <td class="hole-par">4 niveaux</td>
             <td class="hole-par">résultats liés</td>
             <td class="hole-par">généré seul</td>
-            <td class="hole-par">piloté par vous</td>
+            <td class="hole-par">inscription en 1 clic</td>
           </tr>
         </tbody>
       </table>
@@ -322,7 +322,7 @@
     <div class="section-head">
       <span class="eyebrow-mini">Fonctionnalités</span>
       <h2>Tout ce qu'un coach fait déjà, en mieux rangé</h2>
-      <p>Onze modules qui couvrent le quotidien d'une école de golf, du premier cours au bulletin de fin de mois.</p>
+      <p>Treize modules qui couvrent le quotidien d'une école de golf, du premier cours à l'inscription en compétition.</p>
     </div>
     <div class="feature-grid" id="feature-grid">
       <!-- injected by JS -->
@@ -522,7 +522,9 @@ const ICONS = {
   roadmap: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
   parametrage: '<circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.5-2.4.7a7.4 7.4 0 0 0-1.7-1L14.8 3h-4l-.5 2.7a7.4 7.4 0 0 0-1.7 1l-2.4-.7-2 3.5L6.2 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.5 2.4-.7c.5.4 1.1.8 1.7 1l.5 2.7h4l.5-2.7c.6-.2 1.2-.6 1.7-1l2.4.7 2-3.5-2-1.5z"/>',
   dashboard: '<path d="M4 19h16M7 19V9M12 19V4M17 19v-7"/>',
-  saisons: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14h2M13 14h2M9 17h2M13 17h2"/>'
+  saisons: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14h2M13 14h2M9 17h2M13 17h2"/>',
+  competitions: '<path d="M8 21h8M12 17v4"/><path d="M6 4h12v4a6 6 0 0 1-12 0V4z"/><path d="M6 6H3v1a4 4 0 0 0 3 3.9M18 6h3v1a4 4 0 0 1-3 3.9"/>',
+  parent: '<path d="M9 20c0-2.2 1.3-4 3-4s3 1.8 3 4"/><circle cx="12" cy="10" r="3"/><path d="M4 19c.2-1.6 1.2-2.9 2.5-3.4"/><circle cx="5.5" cy="8" r="2"/><path d="M20 19c-.2-1.6-1.2-2.9-2.5-3.4"/><circle cx="18.5" cy="8" r="2"/>'
 };
 function icon(key){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]||''}</svg>`; }
 
@@ -535,6 +537,8 @@ const FEATURES = [
   {icon:'evaluation', title:'Évaluation & Performance', text:'Une grille de critères adaptée à chaque niveau — Débutant, Progression, Confirmé, Performance/Élite — du grand jeu à l\'étiquette du golf.'},
   {icon:'stages', title:'Stages', text:'Organisez vos stages avec objectifs, liste de participants et résultats individuels reliés aux évaluations existantes.'},
   {icon:'bulletins', title:'Bulletins', text:'Générez en un clic un bulletin mensuel détaillé — assiduité, évaluations, stages — prêt à envoyer aux parents.'},
+  {icon:'competitions', title:'Compétitions', text:"Créez vos compétitions, gérez les inscriptions par niveau, suivez les places disponibles et enregistrez les résultats de chaque participant."},
+  {icon:'parent', title:'Espace Parent', text:"Un seul compte parent, même avec plusieurs enfants inscrits : suivi des présences, des évaluations et inscription aux compétitions en toute autonomie."},
   {icon:'roadmap', title:'Suggestions & Roadmap', text:'Vos coachs proposent des idées, vous en pilotez les priorités, directement dans l\'outil.'},
   {icon:'parametrage', title:'Paramétrage', text:"Le logo et les couleurs de votre propre club — pas ceux d'un logiciel générique."},
   {icon:'dashboard', title:'Tableau de bord', text:'Taux de présence, élèves évalués, stages par coach : la vue d\'ensemble du club, sur la période de votre choix.'}
