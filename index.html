@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonEDG — Le carnet de bord de votre école de golf</title>
+<meta name="description" content="MonEDG remplace les feuilles de présence et les bulletins tapés à la main par un outil unique pensé pour les écoles de golf. Candidatez au programme École Pilote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#173A2E;
+    --green-800:#1E4638;
+    --green-700:#2C6650;
+    --green-500:#4F8B6B;
+    --green-100:#E7F0EA;
+    --cream:#F6F3EA;
+    --sand:#C9A227;
+    --sand-light:#F1E4B8;
+    --ink:#20261F;
+    --ink-soft:#5B5B4F;
+    --white:#FFFFFF;
+    --line:#E1DCC9;
+    --red:#B3432B;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+  img,svg{display:block;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(246,243,234,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1120px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:var(--green-900);text-decoration:none;}
+  .brand .flag{width:26px;height:26px;flex:none;}
+  nav.links{display:flex;align-items:center;gap:28px;}
+  nav.links a{font-size:.92rem;font-weight:600;color:var(--ink-soft);text-decoration:none;}
+  nav.links a:hover{color:var(--green-900);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Inter',sans-serif;font-weight:700;font-size:.92rem;
+    padding:12px 20px;border-radius:10px;border:1.5px solid transparent;
+    cursor:pointer;text-decoration:none;white-space:nowrap;
+  }
+  .btn-primary{background:var(--sand);color:var(--green-900);}
+  .btn-primary:hover{background:#dcb230;}
+  .btn-outline{background:transparent;border-color:var(--green-900);color:var(--green-900);}
+  .btn-outline:hover{background:var(--green-900);color:var(--white);}
+  .btn-outline-light{background:transparent;border-color:rgba(255,255,255,.55);color:var(--white);}
+  .btn-outline-light:hover{background:rgba(255,255,255,.12);}
+  .btn-sm{padding:9px 14px;font-size:.82rem;}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .burger span{display:block;width:22px;height:2px;background:var(--green-900);margin:5px 0;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:var(--green-900);
+    color:var(--white);
+    padding:96px 24px 72px;
+  }
+  .hero-contours{position:absolute;inset:0;opacity:.16;pointer-events:none;}
+  .hero-inner{position:relative;max-width:820px;margin:0 auto;text-align:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--sand);border:1px solid rgba(201,162,39,.5);border-radius:99px;padding:6px 14px;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--sand);}
+  .hero h1{
+    font-family:'Fraunces',serif;font-weight:700;font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1.08;
+    margin:0 0 22px;letter-spacing:-.01em;
+  }
+  .hero h1 em{font-style:italic;color:var(--sand);}
+  .hero p.lead{font-size:1.15rem;line-height:1.6;color:#CFE3D6;max-width:620px;margin:0 auto 36px;}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
+  .hero-note{font-size:.86rem;color:#9FBBAC;}
+
+  /* ---------- SCORECARD (signature) ---------- */
+  .scorecard-section{padding:0 24px;margin-top:-40px;position:relative;z-index:5;}
+  .scorecard{
+    max-width:1040px;margin:0 auto;background:var(--white);border-radius:14px;
+    border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(23,58,46,.35);
+    overflow-x:auto;
+  }
+  .scorecard-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:16px 22px;border-bottom:1px solid var(--line);background:var(--green-100);
+  }
+  .scorecard-head h2{font-family:'Fraunces',serif;font-size:1.05rem;margin:0;color:var(--green-900);}
+  .scorecard-head span{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--green-700);}
+  table.card-table{border-collapse:collapse;width:100%;min-width:760px;}
+  table.card-table th, table.card-table td{padding:12px 14px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+  table.card-table th:last-child, table.card-table td:last-child{border-right:none;}
+  table.card-table tr:last-child td{border-bottom:none;}
+  .card-table .row-label{
+    text-align:left;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);
+    background:var(--cream);white-space:nowrap;min-width:100px;
+  }
+  .hole-num{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--green-700);font-size:.9rem;}
+  .hole-name{font-size:.8rem;font-weight:600;color:var(--ink);line-height:1.3;}
+  .hole-par{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--sand);font-weight:600;}
+  .scorecard-hint{text-align:center;font-size:.78rem;color:var(--ink-soft);margin:10px 0 0;}
+
+  /* ---------- SECTIONS GENERIC ---------- */
+  section{padding:96px 24px;}
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center;}
+  .section-head .eyebrow-mini{font-family:'IBM Plex Mono',monospace;font-size:.76rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--green-700);margin-bottom:12px;display:block;}
+  .section-head h2{font-family:'Fraunces',serif;font-size:clamp(1.6rem,3.2vw,2.3rem);color:var(--green-900);margin:0 0 14px;line-height:1.2;}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem;line-height:1.6;margin:0;}
+
+  /* ---------- FEATURES ---------- */
+  .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:1080px;margin:0 auto;}
+  .feature-card{
+    background:var(--white);border:1px solid var(--line);border-radius:12px;padding:26px 24px;
+    opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;
+  }
+  .feature-card.in{opacity:1;transform:translateY(0);}
+  .feature-icon{width:42px;height:42px;border-radius:10px;background:var(--green-900);display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .feature-icon svg{width:22px;height:22px;stroke:var(--sand);}
+  .feature-card h3{font-family:'Fraunces',serif;font-size:1.08rem;margin:0 0 8px;color:var(--green-900);}
+  .feature-card p{font-size:.9rem;color:var(--ink-soft);line-height:1.55;margin:0;}
+
+  /* ---------- MOCKUPS ---------- */
+  .showcase{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1080px;margin:56px auto 0;align-items:start;}
+  @media(max-width:860px){.showcase{grid-template-columns:1fr;}}
+  .mock{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 24px 48px -28px rgba(23,58,46,.4);
+  }
+  .mock-bar{background:var(--green-900);padding:12px 16px;display:flex;align-items:center;gap:8px;}
+  .mock-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35);}
+  .mock-dot:first-child{background:var(--sand);}
+  .mock-title{color:var(--white);font-size:.8rem;font-weight:600;margin-left:6px;}
+  .mock-body{padding:18px;}
+  .mock-pill{display:inline-block;background:var(--cream);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:.72rem;font-weight:700;color:var(--green-700);margin-bottom:14px;}
+  .mock-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.84rem;}
+  .mock-row:last-child{border-bottom:none;}
+  .mock-check{width:20px;height:20px;border-radius:6px;background:var(--green-700);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.7rem;}
+  .mock-bar-row{display:flex;align-items:center;gap:10px;padding:8px 0;}
+  .mock-bar-label{font-size:.76rem;font-weight:600;color:var(--ink);width:110px;flex:none;}
+  .mock-bar-track{flex:1;height:8px;background:var(--cream);border-radius:6px;overflow:hidden;}
+  .mock-bar-fill{height:100%;background:var(--sand);border-radius:6px;}
+  .mock-bar-val{font-size:.72rem;color:var(--ink-soft);width:34px;text-align:right;flex:none;}
+  figcaption{text-align:center;font-size:.82rem;color:var(--ink-soft);margin-top:12px;}
+
+  /* ---------- BENEFITS ---------- */
+  .benefits{background:var(--green-900);color:var(--white);}
+  .benefits .section-head h2{color:var(--white);}
+  .benefits .section-head p{color:#CFE3D6;}
+  .benefits .section-head .eyebrow-mini{color:var(--sand);}
+  .benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;max-width:1080px;margin:0 auto;}
+  .benefit-item{display:flex;gap:16px;}
+  .benefit-num{font-family:'IBM Plex Mono',monospace;font-size:.9rem;color:var(--sand);flex:none;width:28px;padding-top:3px;}
+  .benefit-item h3{font-family:'Fraunces',serif;font-size:1.05rem;margin:0 0 6px;}
+  .benefit-item p{font-size:.88rem;color:#CFE3D6;line-height:1.55;margin:0;}
+
+  /* ---------- PILOT PROGRAM ---------- */
+  .pilot{background:var(--sand-light);}
+  .pilot-inner{max-width:900px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;}
+  @media(max-width:760px){.pilot-inner{grid-template-columns:1fr;padding:30px;}}
+  .pilot-inner h2{font-family:'Fraunces',serif;font-size:1.7rem;color:var(--green-900);margin:0 0 14px;}
+  .pilot-inner p{color:var(--ink-soft);font-size:.95rem;line-height:1.6;margin:0 0 18px;}
+  .pilot-list{list-style:none;margin:0;padding:0;}
+  .pilot-list li{display:flex;gap:10px;font-size:.9rem;color:var(--ink);padding:9px 0;border-top:1px solid var(--line);}
+  .pilot-list li:first-child{border-top:none;}
+  .pilot-list svg{width:18px;height:18px;flex:none;stroke:var(--green-700);margin-top:2px;}
+  .pilot-side{background:var(--cream);border-radius:12px;padding:24px;}
+  .pilot-side .num{font-family:'Fraunces',serif;font-weight:700;font-size:2.4rem;color:var(--green-900);line-height:1;}
+  .pilot-side .label{font-size:.8rem;color:var(--ink-soft);margin-top:6px;}
+  .pilot-side hr{border:none;border-top:1px solid var(--line);margin:18px 0;}
+
+  /* ---------- FORM ---------- */
+  .form-section{background:var(--white);}
+  .form-card{max-width:760px;margin:0 auto;background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:40px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  @media(max-width:600px){.form-grid{grid-template-columns:1fr;}}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  .field label{font-size:.82rem;font-weight:700;color:var(--ink);}
+  .field .req{color:var(--red);}
+  .field input, .field select, .field textarea{
+    font-family:'Inter',sans-serif;font-size:.92rem;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{outline:2px solid var(--sand);outline-offset:1px;}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:8px;}
+  .form-foot p{font-size:.78rem;color:var(--ink-soft);margin:0;max-width:340px;}
+  .confirm-card{display:none;max-width:760px;margin:28px auto 0;background:var(--green-100);border:1px solid var(--green-500);border-radius:14px;padding:28px 30px;}
+  .confirm-card.show{display:block;}
+  .confirm-card h3{font-family:'Fraunces',serif;color:var(--green-900);margin:0 0 10px;}
+  .confirm-card textarea{width:100%;min-height:180px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--white);color:var(--ink);margin-bottom:14px;}
+  .confirm-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(8px);
+    background:var(--green-900);color:var(--white);padding:11px 20px;border-radius:10px;font-size:.86rem;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 22px rgba(0,0,0,.22);z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--green-900);color:#9FBBAC;padding:44px 24px 30px;}
+  .footer-inner{max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;}
+  footer .brand{color:var(--white);}
+  footer p{font-size:.82rem;line-height:1.6;max-width:420px;margin:10px 0 0;}
+  footer .confidential{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--sand);border:1px solid rgba(201,162,39,.4);
+    border-radius:8px;padding:8px 12px;display:inline-block;margin-top:14px;
+  }
+
+  @media(max-width:780px){
+    nav.links{display:none;}
+    .burger{display:block;}
+  }
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg class="flag" viewBox="0 0 24 24" fill="none"><line x1="5" y1="2" x2="5" y2="22" stroke="#173A2E" stroke-width="2" stroke-linecap="round"/><path d="M5 3 L18 6 L5 10 Z" fill="#C9A227"/><circle cx="5" cy="22" r="1.6" fill="#173A2E"/></svg>
+      MonEDG
+    </a>
+    <nav class="links">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#benefices">Bénéfices</a>
+      <a href="#pilote">École pilote</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-sm" href="#inscription">Devenir école pilote</a>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:96px;">
+    <svg class="hero-contours" viewBox="0 0 1200 500" preserveAspectRatio="none">
+      <path d="M0,420 C200,380 300,460 500,410 C700,360 800,440 1200,390" stroke="#F1E4B8" stroke-width="1.5" fill="none"/>
+      <path d="M0,360 C220,320 320,400 520,350 C720,300 820,380 1200,330" stroke="#F1E4B8" stroke-width="1.5" fill="none"/>
+      <path d="M0,300 C240,260 340,340 540,290 C740,240 840,320 1200,270" stroke="#F1E4B8" stroke-width="1.5" fill="none"/>
+      <path d="M0,240 C260,200 360,280 560,230 C760,180 860,260 1200,210" stroke="#F1E4B8" stroke-width="1.5" fill="none"/>
+    </svg>
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span>Programme École Pilote 2026/2027</span>
+      <h1>Le carnet de bord de votre école de golf, <em>enfin numérique</em>.</h1>
+      <p class="lead">MonEDG remplace les feuilles de présence, les classeurs et les bulletins tapés à la main par un seul outil — présences, coachs, évaluations par niveau et bulletins automatiques, pensé avec des écoles de golf.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#inscription">Devenir école pilote →</a>
+        <a class="btn btn-outline-light" href="#fonctionnalites">Voir les fonctionnalités</a>
+      </div>
+      <p class="hero-note">Gratuit pendant la phase pilote · Aucune carte bancaire requise</p>
+    </div>
+  </section>
+
+  <!-- SCORECARD SIGNATURE -->
+  <div class="scorecard-section">
+    <div class="scorecard">
+      <div class="scorecard-head">
+        <h2>MonEDG — Carte de parcours</h2>
+        <span>9 trous · l'essentiel de l'outil</span>
+      </div>
+      <table class="card-table">
+        <tbody>
+          <tr>
+            <td class="row-label">Trou</td>
+            <td class="hole-num">1</td><td class="hole-num">2</td><td class="hole-num">3</td>
+            <td class="hole-num">4</td><td class="hole-num">5</td><td class="hole-num">6</td>
+            <td class="hole-num">7</td><td class="hole-num">8</td><td class="hole-num">9</td>
+          </tr>
+          <tr>
+            <td class="row-label">Module</td>
+            <td class="hole-name">Groupes &amp; saisons</td>
+            <td class="hole-name">Coachs</td>
+            <td class="hole-name">Élèves &amp; licences</td>
+            <td class="hole-name">Présences</td>
+            <td class="hole-name">Alertes</td>
+            <td class="hole-name">Évaluation</td>
+            <td class="hole-name">Stages</td>
+            <td class="hole-name">Bulletins</td>
+            <td class="hole-name">Roadmap</td>
+          </tr>
+          <tr>
+            <td class="row-label">Par</td>
+            <td class="hole-par">multi-saisons</td>
+            <td class="hole-par">1 clic</td>
+            <td class="hole-par">dossier complet</td>
+            <td class="hole-par">10 secondes</td>
+            <td class="hole-par">automatique</td>
+            <td class="hole-par">4 niveaux</td>
+            <td class="hole-par">résultats liés</td>
+            <td class="hole-par">généré seul</td>
+            <td class="hole-par">piloté par vous</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scorecard-hint">← Faites défiler pour voir la carte complète →</p>
+  </div>
+
+  <!-- FONCTIONNALITÉS -->
+  <section id="fonctionnalites">
+    <div class="section-head">
+      <span class="eyebrow-mini">Fonctionnalités</span>
+      <h2>Tout ce qu'un coach fait déjà, en mieux rangé</h2>
+      <p>Onze modules qui couvrent le quotidien d'une école de golf, du premier cours au bulletin de fin de mois.</p>
+    </div>
+    <div class="feature-grid" id="feature-grid">
+      <!-- injected by JS -->
+    </div>
+
+    <div class="showcase">
+      <figure>
+        <div class="mock">
+          <div class="mock-bar"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><span class="mock-title">Présences — Poussins débutants</span></div>
+          <div class="mock-body">
+            <span class="mock-pill">✓ Tous présents</span>
+            <div class="mock-row"><span>Camille Dubois</span><div class="mock-check">✓</div></div>
+            <div class="mock-row"><span>Léo Martin</span><div class="mock-check">✓</div></div>
+            <div class="mock-row"><span>Inès Bernard</span><div class="mock-check" style="background:var(--sand);">J</div></div>
+            <div class="mock-row"><span>Noah Petit</span><div class="mock-check">✓</div></div>
+          </div>
+        </div>
+        <figcaption>Faire l'appel — présent / absent / absence justifiée</figcaption>
+      </figure>
+      <figure>
+        <div class="mock">
+          <div class="mock-bar"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-dot"></div><span class="mock-title">Fiche individuelle — Léo Martin</span></div>
+          <div class="mock-body">
+            <div class="mock-bar-row"><span class="mock-bar-label">Grand Jeu</span><div class="mock-bar-track"><div class="mock-bar-fill" style="width:72%;"></div></div><span class="mock-bar-val">2.9/4</span></div>
+            <div class="mock-bar-row"><span class="mock-bar-label">Putting</span><div class="mock-bar-track"><div class="mock-bar-fill" style="width:83%;"></div></div><span class="mock-bar-val">3.3/4</span></div>
+            <div class="mock-bar-row"><span class="mock-bar-label">Stratégie</span><div class="mock-bar-track"><div class="mock-bar-fill" style="width:48%;"></div></div><span class="mock-bar-val">1.9/4</span></div>
+            <div class="mock-bar-row"><span class="mock-bar-label">Étiquette</span><div class="mock-bar-track"><div class="mock-bar-fill" style="width:95%;"></div></div><span class="mock-bar-val">3.8/4</span></div>
+          </div>
+        </div>
+        <figcaption>Évaluation par niveau — du Débutant au Performance/Élite</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- BÉNÉFICES -->
+  <section class="benefits" id="benefices">
+    <div class="section-head">
+      <span class="eyebrow-mini">Bénéfices</span>
+      <h2>Ce que ça change vraiment pour le club</h2>
+      <p>Moins de paperasse, plus de temps sur le practice.</p>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit-item">
+        <span class="benefit-num">01</span>
+        <div>
+          <h3>Du temps rendu aux coachs</h3>
+          <p>Appel, évaluation et bulletin en quelques clics plutôt qu'en formulaires papier ou tableurs personnels.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-num">02</span>
+        <div>
+          <h3>Un suivi individualisé réel</h3>
+          <p>Chaque élève a une fiche complète : niveau, objectifs, historique de progression et résultats de stage.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-num">03</span>
+        <div>
+          <h3>Des parents mieux informés</h3>
+          <p>Un bulletin détaillé généré automatiquement chaque mois, prêt à être envoyé sans ressaisie.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-num">04</span>
+        <div>
+          <h3>Une vision d'ensemble pour le club</h3>
+          <p>Taux de présence, élèves évalués, stages par coach — au global ou par groupe, sur la période choisie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMME PILOTE -->
+  <section class="pilot" id="pilote">
+    <div class="pilot-inner reveal">
+      <div>
+        <h2>Devenez école pilote</h2>
+        <p>MonEDG est développé main dans la main avec un petit groupe d'écoles de golf. Rejoindre le programme pilote, c'est faire partie de celles qui façonnent l'outil.</p>
+        <ul class="pilot-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Accès gratuit pendant toute la phase pilote</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Accompagnement à la mise en place avec vos coachs</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Vos suggestions priorisées via l'outil intégré</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> En échange : un retour d'expérience régulier</li>
+        </ul>
+      </div>
+      <div class="pilot-side">
+        <div class="num">2026<span style="color:var(--sand);">/</span>2027</div>
+        <div class="label">Première saison du programme pilote</div>
+        <hr>
+        <div class="num" style="font-size:1.6rem;">Places<br>limitées</div>
+        <div class="label">Pour garantir un accompagnement de qualité à chaque école</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULAIRE -->
+  <section class="form-section" id="inscription">
+    <div class="section-head">
+      <span class="eyebrow-mini">Candidature</span>
+      <h2>Inscrire votre école de golf</h2>
+      <p>Quelques informations suffisent pour démarrer les échanges.</p>
+    </div>
+
+    <form class="form-card" id="pilot-form" novalidate>
+      <div class="form-grid">
+        <div class="field full">
+          <label>Nom de l'école / du club <span class="req">*</span></label>
+          <input type="text" name="ecole" placeholder="Ex : École de Golf du Cognac" required>
+        </div>
+        <div class="field">
+          <label>Ville <span class="req">*</span></label>
+          <input type="text" name="ville" required>
+        </div>
+        <div class="field">
+          <label>Nombre d'élèves (environ)</label>
+          <input type="number" name="nbEleves" min="0" placeholder="Ex : 60">
+        </div>
+        <div class="field">
+          <label>Nom du contact <span class="req">*</span></label>
+          <input type="text" name="contact" required>
+        </div>
+        <div class="field">
+          <label>Fonction</label>
+          <input type="text" name="fonction" placeholder="Ex : Responsable pédagogique">
+        </div>
+        <div class="field">
+          <label>E-mail <span class="req">*</span></label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="field">
+          <label>Téléphone</label>
+          <input type="tel" name="telephone" placeholder="Optionnel">
+        </div>
+        <div class="field full">
+          <label>Message</label>
+          <textarea name="message" rows="3" placeholder="Vos besoins, questions ou disponibilités pour un échange..."></textarea>
+        </div>
+      </div>
+      <div class="form-foot">
+        <p>Vos informations ne servent qu'à étudier votre candidature au programme pilote. Elles ne sont ni revendues ni partagées.</p>
+        <button class="btn btn-primary" type="submit">Envoyer ma candidature →</button>
+      </div>
+    </form>
+
+    <div class="confirm-card" id="confirm-card">
+      <h3>Merci ! Voici le récapitulatif de votre candidature</h3>
+      <p style="font-size:.86rem;color:var(--ink-soft);margin:0 0 14px;">Utilisez le bouton e-mail pour nous l'envoyer directement, ou copiez le texte si votre messagerie ne s'ouvre pas automatiquement.</p>
+      <textarea id="confirm-text" readonly></textarea>
+      <div class="confirm-actions">
+        <a class="btn btn-primary btn-sm" id="btn-send-mail" href="#">Envoyer par e-mail</a>
+        <button class="btn btn-outline btn-sm" id="btn-copy-summary" type="button">Copier le texte</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a class="brand" href="#top">
+        <svg class="flag" viewBox="0 0 24 24" fill="none"><line x1="5" y1="2" x2="5" y2="22" stroke="#F1E4B8" stroke-width="2" stroke-linecap="round"/><path d="M5 3 L18 6 L5 10 Z" fill="#C9A227"/><circle cx="5" cy="22" r="1.6" fill="#F1E4B8"/></svg>
+        MonEDG
+      </a>
+      <p>Le carnet de bord numérique pour écoles de golf : présences, coachs, évaluations par niveau et bulletins automatiques.</p>
+      <span class="confidential">Projet en phase pilote — usage restreint aux écoles candidates</span>
+    </div>
+    <div style="font-size:.82rem;">
+      <div style="margin-bottom:8px;font-weight:700;color:var(--white);">Contact</div>
+      <div id="footer-email" class="mono"></div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ----------------------------------------------------------------
+   Config — à personnaliser
+------------------------------------------------------------------ */
+const CONTACT_EMAIL = "contact@monedg.fr"; // <-- Remplacez par votre adresse e-mail réelle
+document.getElementById('footer-email').textContent = CONTACT_EMAIL;
+
+/* ----------------------------------------------------------------
+   Icônes (SVG minimalistes, trait unique)
+------------------------------------------------------------------ */
+const ICONS = {
+  groupes: '<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M14.5 14.2c2.6.4 4.5 2.6 4.5 5.3"/>',
+  coach: '<path d="M12 3l3 3-3 3-3-3z"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><circle cx="12" cy="14" r="1.4"/>',
+  eleves: '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="8.5" cy="12" r="2"/><path d="M6 16.5c.6-1.6 1.8-2.5 2.5-2.5s1.9.9 2.5 2.5"/><path d="M14 10h5M14 13.5h5"/>',
+  presences: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3v3M15 3v3"/><path d="M8.5 12.5l2 2 4-4.2"/>',
+  alertes: '<path d="M12 3c-4 3-4 6-4 9v3l-2 2h16l-2-2v-3c0-3 0-6-4-9z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  evaluation: '<path d="M4 20V10M10 20V6M16 20v-8M21 20H3"/>',
+  stages: '<path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',
+  bulletins: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',
+  roadmap: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>',
+  parametrage: '<circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.5-2.4.7a7.4 7.4 0 0 0-1.7-1L14.8 3h-4l-.5 2.7a7.4 7.4 0 0 0-1.7 1l-2.4-.7-2 3.5L6.2 11a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.5 2.4-.7c.5.4 1.1.8 1.7 1l.5 2.7h4l.5-2.7c.6-.2 1.2-.6 1.7-1l2.4.7 2-3.5-2-1.5z"/>',
+  dashboard: '<path d="M4 19h16M7 19V9M12 19V4M17 19v-7"/>',
+  saisons: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/><path d="M9 14h2M13 14h2M9 17h2M13 17h2"/>'
+};
+function icon(key){ return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]||''}</svg>`; }
+
+const FEATURES = [
+  {icon:'saisons', title:'Groupes & saisons', text:"Organisez vos groupes par saison (2026/2027, 2027/2028...) et dupliquez-les d'une année sur l'autre en un clic."},
+  {icon:'coach', title:'Coachs', text:'Créez vos coachs et assignez-les aux groupes, séances et stages qu\'ils encadrent.'},
+  {icon:'eleves', title:'Élèves & licences', text:"Un dossier complet par élève : date de naissance, niveau, numéro de licence, attestations charte et autorisation accident."},
+  {icon:'presences', title:'Présences', text:"Faites l'appel en quelques secondes : présent, absent ou absence justifiée, avec un bouton « tous présents »."},
+  {icon:'alertes', title:'Alertes', text:"Repérez automatiquement les élèves absents plusieurs semaines de suite, sans avoir à éplucher les registres."},
+  {icon:'evaluation', title:'Évaluation & Performance', text:'Une grille de critères adaptée à chaque niveau — Débutant, Progression, Confirmé, Performance/Élite — du grand jeu à l\'étiquette du golf.'},
+  {icon:'stages', title:'Stages', text:'Organisez vos stages avec objectifs, liste de participants et résultats individuels reliés aux évaluations existantes.'},
+  {icon:'bulletins', title:'Bulletins', text:'Générez en un clic un bulletin mensuel détaillé — assiduité, évaluations, stages — prêt à envoyer aux parents.'},
+  {icon:'roadmap', title:'Suggestions & Roadmap', text:'Vos coachs proposent des idées, vous en pilotez les priorités, directement dans l\'outil.'},
+  {icon:'parametrage', title:'Paramétrage', text:"Le logo et les couleurs de votre propre club — pas ceux d'un logiciel générique."},
+  {icon:'dashboard', title:'Tableau de bord', text:'Taux de présence, élèves évalués, stages par coach : la vue d\'ensemble du club, sur la période de votre choix.'}
+];
+const grid = document.getElementById('feature-grid');
+grid.innerHTML = FEATURES.map(f=>`
+  <div class="feature-card reveal">
+    <div class="feature-icon">${icon(f.icon)}</div>
+    <h3>${f.title}</h3>
+    <p>${f.text}</p>
+  </div>
+`).join('');
+
+/* ----------------------------------------------------------------
+   Reveal on scroll
+------------------------------------------------------------------ */
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+}, {threshold:.15});
+document.querySelectorAll('.reveal, .feature-card').forEach(el=>observer.observe(el));
+
+/* ----------------------------------------------------------------
+   Nav mobile (simple toggle)
+------------------------------------------------------------------ */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', ()=>{
+  const links = document.querySelector('nav.links');
+  const isOpen = links.style.display === 'flex';
+  links.style.display = isOpen ? 'none' : 'flex';
+  links.style.flexDirection = 'column';
+  links.style.position = 'fixed';
+  links.style.top = '64px';
+  links.style.left = '0';
+  links.style.right = '0';
+  links.style.background = 'var(--cream)';
+  links.style.padding = '18px 24px';
+  links.style.borderBottom = '1px solid var(--line)';
+  links.style.gap = '16px';
+});
+
+/* ----------------------------------------------------------------
+   Formulaire de candidature
+------------------------------------------------------------------ */
+const form = document.getElementById('pilot-form');
+const confirmCard = document.getElementById('confirm-card');
+const confirmText = document.getElementById('confirm-text');
+const btnSendMail = document.getElementById('btn-send-mail');
+const btnCopy = document.getElementById('btn-copy-summary');
+const toast = document.getElementById('toast');
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toast.classList.remove('show'), 2400);
+}
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const fd = new FormData(form);
+  const ecole = (fd.get('ecole')||'').trim();
+  const ville = (fd.get('ville')||'').trim();
+  const contact = (fd.get('contact')||'').trim();
+  const email = (fd.get('email')||'').trim();
+  if(!ecole || !ville || !contact || !email){
+    showToast('Merci de compléter les champs obligatoires (*).');
+    return;
+  }
+  const lines = [
+    `Candidature — Programme École Pilote MonEDG`,
+    ``,
+    `École / club : ${ecole}`,
+    `Ville : ${ville}`,
+    fd.get('nbEleves') ? `Nombre d'élèves : ${fd.get('nbEleves')}` : null,
+    `Contact : ${contact}${fd.get('fonction') ? ' — ' + fd.get('fonction') : ''}`,
+    `E-mail : ${email}`,
+    fd.get('telephone') ? `Téléphone : ${fd.get('telephone')}` : null,
+    fd.get('message') ? `\nMessage :\n${fd.get('message')}` : null
+  ].filter(Boolean).join('\n');
+
+  confirmText.value = lines;
+  const subject = encodeURIComponent(`Candidature École Pilote — ${ecole}`);
+  const body = encodeURIComponent(lines);
+  btnSendMail.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  confirmCard.classList.add('show');
+  confirmCard.scrollIntoView({behavior:'smooth', block:'center'});
+  showToast('Récapitulatif prêt — envoyez-le nous par e-mail.');
+});
+
+btnCopy.addEventListener('click', ()=>{
+  confirmText.select();
+  navigator.clipboard.writeText(confirmText.value).then(()=>{
+    showToast('Texte copié.');
+  }).catch(()=>{
+    document.execCommand('copy');
+    showToast('Texte copié.');
+  });
+});
+</script>
+</body>
+</html>
